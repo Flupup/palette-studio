@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Palette Studio</title>
+<meta name="description" content="Create and edit color palettes, sample images, test contrast, and export designs.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="studio.css">
+<script src="core.js" defer></script><script src="art.js" defer></script><script src="studio.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><img src="mark.svg" width="37" height="37" alt="">Palette Studio</div>
+<nav><button data-action="explore"><i data-i="compass"></i>Explore</button><button data-action="saved"><i data-i="bookmark"></i>Saved<span id="count" hidden></span></button><span class="sep"></span><button data-action="image" class="border"><i data-i="image"></i><span class="wide">Image to palette</span><span class="small">Image</span></button></nav>
+</div></header>
+<main class="wrap">
+<div class="top">
+<div class="heading"><h1 id="title"></h1><button class="icon" data-action="rename" aria-label="Rename palette" title="Rename palette"><i data-i="pen"></i></button></div>
+<div class="actions">
+<button class="icon" data-action="undo" aria-label="Undo" title="Undo (Ctrl+Z)"><i data-i="undo"></i></button>
+<button class="icon" data-action="redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)"><i data-i="redo"></i></button>
+<span class="sep"></span>
+<button class="border" data-action="save"><i data-i="bookmark"></i><span>Save</span></button>
+<button class="border" data-action="export"><i data-i="download"></i>Export</button>
+<button class="primary" data-action="generate"><i data-i="shuffle"></i>Generate<kbd>Space</kbd></button>
+</div>
+</div>
+<section id="palette" aria-label="Palette colors"></section>
+<div class="subnav">
+<div id="tabs"><button data-tab="preview" aria-pressed="true"><i data-i="layout"></i>Live preview</button><button data-tab="contrast" aria-pressed="false"><i data-i="contrast"></i>Contrast</button><button data-tab="gradient" aria-pressed="false"><i data-i="blend"></i>Gradient</button></div>
+<label class="vision"><i data-i="eye"></i><select id="vision" aria-label="Color vision simulation"><option value="0">Normal vision</option><option value="1">Protanopia</option><option value="2">Deuteranopia</option><option value="3">Tritanopia</option><option value="4">Grayscale</option></select><i data-i="down"></i></label>
+</div>
+<section id="view" aria-label="Design preview"></section>
+</main>
+<dialog closedby="any" id="modal" aria-labelledby="modalTitle"><div class="modalHead"><h2 id="modalTitle"></h2><button class="icon" data-action="close" aria-label="Close"><i data-i="x"></i></button></div><div id="content"></div></dialog>
+<div id="toast" role="status"></div>
+</body></html>
