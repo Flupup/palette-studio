@@ -98,6 +98,10 @@ function move(i,j){
 }
 function drag(btn,i){
  let target=i,dragging=false;
+ // A fast drag can start a browser fling that consumes the next tap.
+ btn.addEventListener('touchmove',e=>{
+  if(dragging&&e.cancelable)e.preventDefault()
+ },{passive:false});
  btn.onpointerdown=e=>{
   if(e.button!==0)return;
   btn.setPointerCapture(e.pointerId);target=i;dragging=false;
